@@ -73,3 +73,91 @@ function afficher() {
 
 [search, type, budget].forEach(el => el.addEventListener("input", afficher));
 afficher();
+// --- 3) Synchronisation des onglets avec le menu Type ---
+const tabs = document.querySelectorAll(".search-tabs .tab");
+const typeSelect = document.getElementById("type");
+const searchInput = document.getElementById("search");
+const budgetSelect = document.getElementById("budget");
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    typeSelect.value = tab.dataset.type;
+    typeSelect.dispatchEvent(new Event("change"));
+  });
+});
+
+typeSelect.addEventListener("change", () => {
+  tabs.forEach(t => t.classList.toggle("active", t.dataset.type === typeSelect.value));
+});
+
+// --- 4) Calendrier : empêcher une date de retour avant le départ ---
+const dateDepart = document.getElementById("date-depart");
+const dateRetour = document.getElementById("date-retour");
+const aujourdhui = new Date().toISOString().split("T")[0];
+dateDepart.min = aujourdhui;
+dateRetour.min = aujourdhui;
+
+dateDepart.addEventListener("change", () => {
+  dateRetour.min = dateDepart.value || aujourdhui;
+  if (dateRetour.value && dateRetour.value < dateDepart.value) {
+    dateRetour.value = dateDepart.value;
+  }
+});
+
+// --- 5) Assistant IA de recherche en langage naturel ---
+const aiInput = document.getElementById("ai-prompt");
+const aiBtn = document.getElementById("ai-btn");
+const aiFeedback = document.getElementById("ai-feedback");
+
+function lancerRechercheIA() {
+  const texte = aiInput.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (!texte.trim()) return;
+
+  // 1. Détection de la destination
+  const destinations = ["marrakech", "agadir", "essaouira", "chefchaouen", "paris", "madrid", "istanbul", "merzouga"];
+  const destTrouvee = destinations.find(d => texte.includes(d));
+  searchInput.value = destTrouvee ? destTrouvee.charAt(0).toUpperCase() + destTrouvee.slice(1) : "";
+
+  // 2. Détection du type d'offre
+  let typeTrouve = "";
+  if (texte.includes("vol") || texte.includes("avion") || texte.includes("billet")) typeTrouve = "Vol";
+  else if (texte.includes("hotel") || texte.includes("riad") || texte.includes("nuit") || texte.includes("hebergement")) typeTrouve = "Hôtel";
+  else if (texte.includes("sejour") || texte.includes("week-end") || texte.includes("weekend") || texte.includes("all inclusive")) typeTrouve = "Séjour";
+  else if (texte.includes("excursion") || texte.includes("desert") || texte.includes("balade") || texte.includes("visite")) typeTrouve = "Excursion";
+
+  typeSelect.value = typeTrouve;
+  tabs.forEach(t => t.classList.toggle("active", t.dataset.type === typeTrouve));
+
+  // 3. Détection du budget
+  const matchPrix = texte.match(/(\d{3,4})\s*(dh|mad|dirham)?/);
+  if (matchPrix) {
+    const montant = parseInt(matchPrix[1], 10);
+    if (montant <= 1000) budgetSelect.value = "1000";
+    else if (montant <= 3000) budgetSelect.value = "3000";
+    else budgetSelect.value = "6000";
+  } else if (texte.includes("pas cher") || texte.includes("economique") || texte.includes("petit budget")) {
+    budgetSelect.value = "1000";
+  } else {
+    budgetSelect.value = "";
+  }
+
+  // Déclencher le filtrage existant
+  searchInput.dispatchEvent(new Event("input"));
+  typeSelect.dispatchEvent(new Event("change"));
+  budgetSelect.dispatchEvent(new Event("change"));
+
+  // Afficher le résumé de compréhension IA
+  const resume = [
+    destTrouvee ? `Destination : ${searchInput.value}` : "Toutes destinations",
+    typeTrouve ? `Catégorie : ${typeTrouve}` : "Tous types",
+    budgetSelect.value ? `Budget < ${budgetSelect.value} DH` : "Tous budgets"
+  ].join(" • ");
+  aiFeedback.textContent = `✨ Filtres appliqués par l'IA → ${resume}`;
+}
+
+aiBtn.addEventListener("click", lancerRechercheIA);
+aiInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") lancerRechercheIA();
+});
