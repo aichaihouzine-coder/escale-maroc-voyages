@@ -7,25 +7,25 @@ const offres = [
     image: "images/Marrakech.jpg", lien: "https://exemple-partenaire.com/marrakech?affid=TON_ID" },
   { titre: "Séjour all inclusive à Agadir", destination: "Agadir", type: "Séjour", prix: 2900, unite: "/ pers.",
     description: "4 nuits en all inclusive, piscine et accès direct à la plage.",
-    image: "", lien: "https://exemple-partenaire.com/agadir?affid=TON_ID" },
+    image: "images/Agadir.jpg", lien: "https://exemple-partenaire.com/agadir?affid=TON_ID" },
   { titre: "Hôtel vue mer à Essaouira", destination: "Essaouira", type: "Hôtel", prix: 480, unite: "/ nuit",
     description: "Chambre double face à l'océan, à deux pas de la médina.",
-    image: "", lien: "https://exemple-partenaire.com/essaouira?affid=TON_ID" },
+    image: "images/Essaouira.jpg", lien: "https://exemple-partenaire.com/essaouira?affid=TON_ID" },
   { titre: "Week-end à Chefchaouen", destination: "Chefchaouen", type: "Séjour", prix: 1200, unite: "/ pers.",
     description: "2 nuits dans une maison d'hôtes, petit-déjeuner et balade guidée.",
-    image: "", lien: "https://exemple-partenaire.com/chefchaouen?affid=TON_ID" },
+    image: "images/Chefchaouen.jpg", lien: "https://exemple-partenaire.com/chefchaouen?affid=TON_ID" },
   { titre: "Vol Fès - Paris (CDG)", destination: "Paris", type: "Vol", prix: 640, unite: "aller simple",
     description: "Billet économique au départ de Fès-Saïss vers Paris Charles de Gaulle.",
-    image: "", lien: "https://www.aviasales.com/search/FEZ2112PAR1" },
+    image: "images/paris.jpg", lien: "https://www.aviasales.com/search/FEZ2112PAR1" },
   { titre: "Tanger - Madrid", destination: "Madrid", type: "Vol", prix: 890, unite: "aller-retour",
     description: "Vol low-cost, idéal pour un city-break de 3 jours.",
-    image: "", lien: "https://exemple-partenaire.com/vol-madrid?affid=TON_ID" },
+    image: "images/madrid.jpg", lien: "https://exemple-partenaire.com/vol-madrid?affid=TON_ID" },
   { titre: "Escapade à Istanbul", destination: "Istanbul", type: "Séjour", prix: 5200, unite: "/ pers.",
     description: "Vol + 3 nuits en hôtel centre-ville, transferts inclus.",
-    image: "", lien: "https://exemple-partenaire.com/istanbul?affid=TON_ID" },
+    image: "images/istanbul.jpg", lien: "https://exemple-partenaire.com/istanbul?affid=TON_ID" },
   { titre: "Nuit dans le désert à Merzouga", destination: "Merzouga", type: "Séjour", prix: 950, unite: "/ pers.",
     description: "Camp berbère, balade en dromadaire, dîner et petit-déjeuner.",
-    image: "", lien: "https://exemple-partenaire.com/merzouga?affid=TON_ID" }
+    image: "images/merzouga.jpg", lien: "https://exemple-partenaire.com/merzouga?affid=TON_ID" }
 ];
 
 // 2) Couleurs de secours quand il n'y a pas d'image
