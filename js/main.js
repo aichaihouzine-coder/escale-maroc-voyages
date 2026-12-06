@@ -4,7 +4,7 @@
 const offres = [
   { titre: "Riad avec patio à Marrakech", destination: "Marrakech", type: "Hôtel", prix: 650, unite: "/ nuit",
     description: "Riad dans la médina, petit-déjeuner inclus, à 5 min de Jemaa el-Fna.",
-    image: "", lien: "https://exemple-partenaire.com/marrakech?affid=TON_ID" },
+    image: "marrakech.jpg", lien: "https://exemple-partenaire.com/marrakech?affid=TON_ID" },
   { titre: "Séjour all inclusive à Agadir", destination: "Agadir", type: "Séjour", prix: 2900, unite: "/ pers.",
     description: "4 nuits en all inclusive, piscine et accès direct à la plage.",
     image: "", lien: "https://exemple-partenaire.com/agadir?affid=TON_ID" },
