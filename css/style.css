@@ -1,0 +1,37 @@
+:root{
+  --nuit:#16295c;
+  --mer:#2a5bd7;
+  --sable:#f8f4ec;
+  --safran:#f0a830;
+  --texte:#1d2433;
+  --gris:#6b7280;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--texte);background:var(--sable);line-height:1.6}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:var(--nuit);color:#fff}
+.logo{font-family:Georgia,serif;font-size:1.5rem;text-decoration:none;font-weight:bold}
+.top nav a{margin-left:20px;text-decoration:none}
+.top nav a:hover{color:var(--safran)}
+.hero{padding:72px 5vw 56px;background:linear-gradient(160deg,var(--nuit),var(--mer));color:#fff}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);max-width:16em;line-height:1.15;margin:0 0 12px}
+.hero p{max-width:34em;margin:0 0 28px;opacity:.9}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters input,.filters select{padding:12px 14px;border:0;border-radius:6px;font-size:1rem;min-width:200px}
+main{padding:48px 5vw}
+h2{font-family:Georgia,serif;margin:0 0 4px}
+.muted{color:var(--gris);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;margin-top:20px}
+.card{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.card .img{height:170px;background-size:cover;background-position:center}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:.8rem;color:var(--mer);font-weight:bold}
+.card h3{margin:0;font-size:1.15rem}
+.card p{margin:0;color:var(--gris);font-size:.95rem;flex:1}
+.price{font-size:1.3rem;font-weight:bold}
+.price small{font-weight:normal;color:var(--gris)}
+.btn{display:block;text-align:center;background:var(--safran);color:var(--nuit);font-weight:bold;padding:11px;border-radius:6px;text-decoration:none}
+.btn:hover,.btn:focus-visible{background:var(--nuit);color:#fff}
+.contact{padding:40px 5vw;background:#fff}
+footer{padding:20px 5vw;font-size:.85rem;color:var(--gris)}
+:focus-visible{outline:3px solid var(--safran);outline-offset:2px}
