@@ -17,7 +17,7 @@ const offres = [
   { titre: "Vol Fès - Paris (CDG)", destination: "Paris", type: "Vol", prix: 640, unite: "aller simple",
     description: "Billet économique au départ de Fès-Saïss vers Paris Charles de Gaulle.",
     image: "", lien: "https://aviasales.tpx.lv/dwwVvY45" },
-  { titre: "Fès - Madrid", destination: "Madrid", type: "Vol", prix: 890, unite: "aller-retour",
+  { titre: "Tanger - Madrid", destination: "Madrid", type: "Vol", prix: 890, unite: "aller-retour",
     description: "Vol low-cost, idéal pour un city-break de 3 jours.",
     image: "", lien: "https://exemple-partenaire.com/vol-madrid?affid=TON_ID" },
   { titre: "Escapade à Istanbul", destination: "Istanbul", type: "Séjour", prix: 5200, unite: "/ pers.",
