@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="fr">
-<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
-  (function () {
-      var script = document.createElement("script");
-      script.async = 1;
-      script.setAttribute("data-cmp-ab","2");
-      script.src = 'https://emrldtp.com/NjEyNjcw.js?t=612670';
-      document.head.appendChild(script);
-  })();
-</script>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Escale Maroc | Offres de voyage</title>
   <link rel="stylesheet" href="css/style.css">
+  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+    (function () {
+        var script = document.createElement("script");
+        script.async = 1;
+        script.setAttribute("data-cmp-ab","2");
+        script.src = 'https://emrldtp.com/NjEyNjcw.js?t=612670';
+        document.head.appendChild(script);
+    })();
+  </script>
 </head>
 <body>
   <header class="top">
@@ -26,13 +26,6 @@
 
   <section class="hero">
     <h1>Votre prochain voyage commence ici.</h1>
-
-    <!-- Barre de recherche intelligente par IA -->
-    <div class="ai-box">
-      <input id="ai-prompt" type="text" placeholder="✨ Demande à l'IA : ex. « Un hôtel vue mer moins de 500 DH » ou « Vol pas cher vers Paris »" aria-label="Recherche IA">
-      <button id="ai-btn" type="button">Recherche IA</button>
-    </div>
-    <p id="ai-feedback" class="ai-feedback"></p>
 
     <!-- Onglets de catégorie -->
     <div class="search-tabs" role="tablist">
@@ -84,6 +77,25 @@
   <footer>
     <p>Escale Maroc est un comparateur. Les réservations se font sur les sites partenaires. Certains liens sont des liens d'affiliation.</p>
   </footer>
+
+  <!-- Assistant IA flottant tout à droite -->
+  <div id="ai-widget" class="ai-widget">
+    <button type="button" class="ai-trigger" aria-label="Ouvrir l'assistant IA">
+      ✨ Assistant IA
+    </button>
+    <div class="ai-panel">
+      <div class="ai-panel-header">
+        <strong>✨ Recherche intelligente</strong>
+        <button type="button" id="ai-close" class="ai-close" aria-label="Fermer">✕</button>
+      </div>
+      <p class="ai-hint">Décrivez votre voyage idéal (ex. : <em>« Hôtel à Marrakech moins de 700 DH »</em>)</p>
+      <div class="ai-panel-input">
+        <input id="ai-prompt" type="text" placeholder="Écrivez votre demande ici..." aria-label="Recherche IA">
+        <button id="ai-btn" type="button">OK</button>
+      </div>
+      <p id="ai-feedback" class="ai-feedback"></p>
+    </div>
+  </div>
 
   <script src="js/main.js"></script>
 </body>

@@ -161,3 +161,16 @@ aiBtn.addEventListener("click", lancerRechercheIA);
 aiInput.addEventListener("keypress", (e) => {
   if (e.key === "Enter") lancerRechercheIA();
 });
+// --- 6) Ouverture au survol de la souris et focus automatique ---
+const aiWidget = document.getElementById("ai-widget");
+const aiClose = document.getElementById("ai-close");
+
+aiWidget.addEventListener("mouseenter", () => {
+  aiWidget.classList.add("open");
+  setTimeout(() => aiInput.focus(), 50);
+});
+
+aiClose.addEventListener("click", (e) => {
+  e.stopPropagation();
+  aiWidget.classList.remove("open");
+});
