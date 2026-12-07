@@ -54,9 +54,61 @@ document.head.appendChild(script);
 
 <h1>Votre prochain voyage commence ici.</h1>
 
+
+
+<!-- Barre de recherche intelligente par IA -->
+
+<div class="ai-box">
+
+<input id="ai-prompt" type="text" placeholder="✨ Demande à l'IA : ex. « Un hôtel vue mer moins de 500 DH » ou « Vol pas cher vers Paris »" aria-label="Recherche IA">
+
+<button id="ai-btn" type="button">Recherche IA</button>
+
+</div>
+
+<p id="ai-feedback" class="ai-feedback"></p>
+
+
+
+<!-- Onglets de catégorie -->
+
+<div class="search-tabs" role="tablist">
+
+<button type="button" class="tab active" data-type="">Tout</button>
+
+<button type="button" class="tab" data-type="Vol">✈️ Vols</button>
+
+<button type="button" class="tab" data-type="Hôtel">🏨 Hôtels</button>
+
+<button type="button" class="tab" data-type="Séjour">🌴 Séjours</button>
+
+<button type="button" class="tab" data-type="Excursion">🧭 Excursions</button>
+
+</div>
+
+
+
+<!-- Barre de filtres + Calendrier -->
+
 <div class="filters">
 
 <input id="search" type="search" placeholder="Destination (ex : Agadir)" aria-label="Destination">
+
+<div class="date-field">
+
+<label for="date-depart">Départ</label>
+
+<input id="date-depart" type="date" aria-label="Date de départ">
+
+</div>
+
+<div class="date-field">
+
+<label for="date-retour">Retour</label>
+
+<input id="date-retour" type="date" aria-label="Date de retour">
+
+</div>
 
 <select id="type" aria-label="Type d'offre">
 
