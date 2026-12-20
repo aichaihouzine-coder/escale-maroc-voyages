@@ -600,4 +600,24 @@ h2 {
   .form-row {
     grid-template-columns: 1fr;
   }
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  border: none;
+  background: var(--white);
+  color: var(--navy);
+  padding: 0.35rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: var(--teal);
+  color: var(--white);
 }
