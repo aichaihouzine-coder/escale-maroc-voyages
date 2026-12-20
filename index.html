@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Escale Maroc | Comparateur & Offres de voyage</title>
+  <title data-i18n="meta.title">Escale Maroc | Comparateur & Offres de voyage</title>
   <meta name="description" content="Comparez des vols, hôtels, séjours et excursions au Maroc et à l'international avec Escale Maroc. Redirection directe vers nos partenaires de confiance.">
   <meta property="og:title" content="Escale Maroc | Comparateur & Offres de voyage">
   <meta property="og:description" content="Trouvez vos prochaines destinations au Maroc et ailleurs, comparez les options et réservez directement chez nos partenaires.">
@@ -31,73 +31,77 @@
         <span class="logo-text">Escale Maroc</span>
       </a>
       <nav aria-label="Navigation principale">
-        <a href="#offres">Offres</a>
-        <a href="#destinations">Destinations</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-        <button type="button" id="open-admin-btn" class="nav-admin-btn">Admin</button>
+        <a href="#offres" data-i18n="nav.offers">Offres</a>
+        <a href="#destinations" data-i18n="nav.destinations">Destinations</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="open-admin-btn" class="nav-admin-btn" data-i18n="nav.admin">Admin</button>
       </nav>
     </div>
   </header>
 
-  <div class="disclosure-bar">
+  <div class="disclosure-bar" data-i18n="disclosure">
     Escale Maroc est un comparateur indépendant. Les réservations sont finalisées directement sur les sites partenaires, sans frais supplémentaires pour vous.
   </div>
 
   <section class="hero">
     <div class="container">
-      <span class="hero-badge">Découverte &amp; Comparaison de voyages</span>
-      <h1>Votre prochain voyage commence ici.</h1>
-      <p class="hero-subtitle">Explorez des idées de vols, hôtels, séjours et excursions au Maroc et à l’international.</p>
+      <span class="hero-badge" data-i18n="hero.badge">Découverte &amp; Comparaison de voyages</span>
+      <h1 data-i18n="hero.title">Votre prochain voyage commence ici.</h1>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">Explorez des idées de vols, hôtels, séjours et excursions au Maroc et à l’international.</p>
 
       <div class="search-panel">
         <div class="ai-box">
-          <input id="ai-prompt" type="text" placeholder="Ex. : « Hôtel à Agadir », « Vol vers Paris » ou « Excursion Marrakech »" aria-label="Recherche par mot-clé">
-          <button id="ai-btn" type="button">Recherche IA</button>
+          <input id="ai-prompt" type="text" placeholder="Ex. : « Hôtel à Agadir », « Vol vers Paris » ou « Excursion Marrakech »" data-i18n-placeholder="ai.placeholder" aria-label="Recherche par mot-clé">
+          <button id="ai-btn" type="button" data-i18n="ai.btn">Recherche IA</button>
         </div>
         <p id="ai-feedback" class="ai-feedback" aria-live="polite"></p>
 
         <div class="search-tabs" role="tablist" aria-label="Catégories de voyage">
-          <button type="button" class="tab active" data-type="" role="tab" aria-selected="true">Tout</button>
-          <button type="button" class="tab" data-type="Vol" role="tab" aria-selected="false">Vols</button>
-          <button type="button" class="tab" data-type="Hôtel" role="tab" aria-selected="false">Hôtels</button>
-          <button type="button" class="tab" data-type="Séjour" role="tab" aria-selected="false">Séjours</button>
-          <button type="button" class="tab" data-type="Excursion" role="tab" aria-selected="false">Excursions</button>
+          <button type="button" class="tab active" data-type="" role="tab" aria-selected="true" data-i18n="tab.all">Tout</button>
+          <button type="button" class="tab" data-type="Vol" role="tab" aria-selected="false" data-i18n="tab.flight">Vols</button>
+          <button type="button" class="tab" data-type="Hôtel" role="tab" aria-selected="false" data-i18n="tab.hotel">Hôtels</button>
+          <button type="button" class="tab" data-type="Séjour" role="tab" aria-selected="false" data-i18n="tab.stay">Séjours</button>
+          <button type="button" class="tab" data-type="Excursion" role="tab" aria-selected="false" data-i18n="tab.tour">Excursions</button>
         </div>
 
         <div class="filters">
           <div class="field">
-            <label for="search">Destination</label>
-            <input id="search" type="search" placeholder="Ex : Agadir, Marrakech..." aria-label="Destination">
+            <label for="search" data-i18n="filter.dest">Destination</label>
+            <input id="search" type="search" placeholder="Ex : Agadir, Marrakech..." data-i18n-placeholder="filter.dest_ph" aria-label="Destination">
           </div>
           <div class="field">
-            <label for="date-depart">Départ</label>
+            <label for="date-depart" data-i18n="filter.depart">Départ</label>
             <input id="date-depart" type="date" aria-label="Date de départ">
           </div>
           <div class="field">
-            <label for="date-retour">Retour</label>
+            <label for="date-retour" data-i18n="filter.retour">Retour</label>
             <input id="date-retour" type="date" aria-label="Date de retour">
           </div>
           <div class="field">
-            <label for="type">Catégorie</label>
+            <label for="type" data-i18n="filter.type">Catégorie</label>
             <select id="type" aria-label="Type d'offre">
-              <option value="">Tous les types</option>
-              <option value="Hôtel">Hôtels</option>
-              <option value="Vol">Vols</option>
-              <option value="Séjour">Séjours</option>
-              <option value="Excursion">Excursions</option>
+              <option value="" data-i18n="opt.all_types">Tous les types</option>
+              <option value="Hôtel" data-i18n="opt.hotel">Hôtels</option>
+              <option value="Vol" data-i18n="opt.flight">Vols</option>
+              <option value="Séjour" data-i18n="opt.stay">Séjours</option>
+              <option value="Excursion" data-i18n="opt.tour">Excursions</option>
             </select>
           </div>
           <div class="field">
-            <label for="budget">Gamme indicative</label>
+            <label for="budget" data-i18n="filter.budget">Gamme indicative</label>
             <select id="budget" aria-label="Gamme indicative">
-              <option value="">Toutes gammes</option>
-              <option value="economique">Économique</option>
-              <option value="confort">Confort</option>
-              <option value="premium">Premium</option>
+              <option value="" data-i18n="opt.all_tiers">Toutes gammes</option>
+              <option value="economique" data-i18n="tier.economique">Économique</option>
+              <option value="confort" data-i18n="tier.confort">Confort</option>
+              <option value="premium" data-i18n="tier.premium">Premium</option>
             </select>
           </div>
-          <button id="reset-btn" type="button" class="btn-reset">Réinitialiser</button>
+          <button id="reset-btn" type="button" class="btn-reset" data-i18n="filter.reset">Réinitialiser</button>
         </div>
       </div>
     </div>
@@ -105,94 +109,94 @@
 
   <main class="container section" id="offres">
     <div class="section-head">
-      <h2>Sélection d’offres &amp; idées</h2>
+      <h2 data-i18n="offers.title">Sélection d’offres &amp; idées</h2>
       <p id="count" class="muted" aria-live="polite"></p>
     </div>
     <div id="grid" class="grid"></div>
   </main>
 
   <section class="container section" id="destinations">
-    <h2>Destinations populaires</h2>
+    <h2 data-i18n="dest.title">Destinations populaires</h2>
     <div class="dest-grid">
       <button type="button" class="dest-card" data-dest="Marrakech">
         <img src="https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=800&q=75" alt="Marrakech" loading="lazy">
         <div class="dest-body">
           <strong>Marrakech</strong>
-          <span>Riads, souks &amp; excursions</span>
+          <span data-i18n="dest.marrakech">Riads, souks &amp; excursions</span>
         </div>
       </button>
       <button type="button" class="dest-card" data-dest="Agadir">
         <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=75" alt="Agadir" loading="lazy">
         <div class="dest-body">
           <strong>Agadir</strong>
-          <span>Plages &amp; séjours détente</span>
+          <span data-i18n="dest.agadir">Plages &amp; séjours détente</span>
         </div>
       </button>
       <button type="button" class="dest-card" data-dest="Tanger">
         <img src="https://images.unsplash.com/photo-1553899015-5c9b8f38f8f5?auto=format&fit=crop&w=800&q=75" alt="Tanger" loading="lazy">
         <div class="dest-body">
           <strong>Tanger</strong>
-          <span>Détroit &amp; escapades</span>
+          <span data-i18n="dest.tanger">Détroit &amp; escapades</span>
         </div>
       </button>
       <button type="button" class="dest-card" data-dest="Paris">
         <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=75" alt="Paris" loading="lazy">
         <div class="dest-body">
           <strong>Paris</strong>
-          <span>Vols &amp; city-breaks</span>
+          <span data-i18n="dest.paris">Vols &amp; city-breaks</span>
         </div>
       </button>
     </div>
   </section>
 
   <section class="container section" id="faq">
-    <h2>Questions fréquentes</h2>
+    <h2 data-i18n="faq.title">Questions fréquentes</h2>
     <div class="faq-list">
       <details>
-        <summary>Est-ce que je paie directement sur Escale Maroc ?</summary>
-        <p>Non. Escale Maroc est un site de comparaison et de découverte. Lorsque vous cliquez sur une offre, vous êtes redirigé vers un site partenaire officiel pour vérifier les disponibilités et réserver.</p>
+        <summary data-i18n="faq.q1">Est-ce que je paie directement sur Escale Maroc ?</summary>
+        <p data-i18n="faq.a1">Non. Escale Maroc est un site de comparaison et de découverte. Lorsque vous cliquez sur une offre, vous êtes redirigé vers un site partenaire officiel pour vérifier les disponibilités et réserver.</p>
       </details>
       <details>
-        <summary>Les tarifs affichés sont-ils garantis ?</summary>
-        <p>Les disponibilités et les prix évoluent en temps réel chez nos partenaires. Cliquez sur « Voir les disponibilités » pour consulter le tarif exact au moment de votre recherche.</p>
+        <summary data-i18n="faq.q2">Les tarifs affichés sont-ils garantis ?</summary>
+        <p data-i18n="faq.a2">Les disponibilités et les prix évoluent en temps réel chez nos partenaires. Cliquez sur « Voir les disponibilités » pour consulter le tarif exact au moment de votre recherche.</p>
       </details>
       <details>
-        <summary>Le site utilise-t-il des liens d’affiliation ?</summary>
-        <p>Oui. Certains liens peuvent générer une petite commission pour Escale Maroc si vous réservez via un partenaire, sans aucun surcoût pour vous.</p>
+        <summary data-i18n="faq.q3">Le site utilise-t-il des liens d’affiliation ?</summary>
+        <p data-i18n="faq.a3">Oui. Certains liens peuvent générer une petite commission pour Escale Maroc si vous réservez via un partenaire, sans aucun surcoût pour vous.</p>
       </details>
     </div>
   </section>
 
   <section class="container section" id="mentions">
-    <h2>Mentions légales &amp; Affiliation</h2>
+    <h2 data-i18n="legal.title">Mentions légales &amp; Affiliation</h2>
     <div class="legal-box">
-      <p><strong>Éditeur :</strong> Escale Maroc — Plateforme éditoriale et comparateur de voyages indépendant. Contact : <a href="mailto:contact@Escale-Maroc.ma">contact@Escale-Maroc.ma</a>.</p>
-      <p><strong>Affiliation :</strong> Escale Maroc participe à des programmes d’affiliation (notamment Travelpayouts et partenaires hôteliers/aériens). Les réservations, paiements, modifications et annulations s’effectuent exclusivement sur le site du partenaire sélectionné.</p>
-      <p><strong>Données &amp; cookies :</strong> Ce site utilise un stockage local pour vos préférences/gestionnaire et peut charger des scripts partenaires de mesure d’audience ou d’affiliation.</p>
+      <p data-i18n="legal.p1"><strong>Éditeur :</strong> Escale Maroc — Plateforme éditoriale et comparateur de voyages indépendant. Contact : contact@Escale-Maroc.ma.</p>
+      <p data-i18n="legal.p2"><strong>Affiliation :</strong> Escale Maroc participe à des programmes d’affiliation (notamment Travelpayouts et partenaires hôteliers/aériens). Les réservations, paiements, modifications et annulations s’effectuent exclusivement sur le site du partenaire sélectionné.</p>
+      <p data-i18n="legal.p3"><strong>Données &amp; cookies :</strong> Ce site utilise un stockage local pour vos préférences/gestionnaire et peut charger des scripts partenaires de mesure d’audience ou d’affiliation.</p>
     </div>
   </section>
 
   <section id="contact" class="container section contact">
-    <h2>Une question ?</h2>
-    <p class="muted">Envoyez-nous un message ou écrivez à <a href="mailto:contact@Escale-Maroc.ma">contact@Escale-Maroc.ma</a></p>
+    <h2 data-i18n="contact.title">Une question ?</h2>
+    <p class="muted" data-i18n="contact.sub">Envoyez-nous un message ou écrivez à contact@Escale-Maroc.ma</p>
     <form name="contact" method="POST" data-netlify="true" class="contact-form">
       <input type="hidden" name="form-name" value="contact">
       <div class="form-row">
-        <input type="text" name="nom" placeholder="Votre nom" required>
-        <input type="email" name="email" placeholder="Votre email" required>
+        <input type="text" name="nom" placeholder="Votre nom" data-i18n-placeholder="contact.name" required>
+        <input type="email" name="email" placeholder="Votre email" data-i18n-placeholder="contact.email" required>
       </div>
-      <textarea name="message" rows="4" placeholder="Votre message..." required></textarea>
-      <button type="submit" class="btn-primary">Envoyer</button>
+      <textarea name="message" rows="4" placeholder="Votre message..." data-i18n-placeholder="contact.msg" required></textarea>
+      <button type="submit" class="btn-primary" data-i18n="contact.send">Envoyer</button>
     </form>
   </section>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>Escale Maroc est un comparateur. Les réservations se font sur les sites partenaires. Certains liens sont des liens d’affiliation.</p>
+      <p data-i18n="footer.text">Escale Maroc est un comparateur. Les réservations se font sur les sites partenaires. Certains liens sont des liens d’affiliation.</p>
       <div class="footer-links">
-        <a href="#faq">Transparence &amp; affiliation</a>
-        <a href="#contact">Contact</a>
-        <a href="#mentions">Mentions légales</a>
+        <a href="#faq" data-i18n="footer.faq">Transparence &amp; affiliation</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#mentions" data-i18n="footer.legal">Mentions légales</a>
       </div>
     </div>
   </footer>
