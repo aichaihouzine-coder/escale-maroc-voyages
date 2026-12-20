@@ -602,22 +602,25 @@ h2 {
   }
 .lang-switch {
   display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: 9px;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
   overflow: hidden;
+  background: #ffffff;
 }
 
-.lang-btn {
-  border: none;
-  background: var(--white);
-  color: var(--navy);
-  padding: 0.35rem 0.6rem;
+.lang-switch .lang-btn {
+  border: none !important;
+  background: #ffffff !important;
+  color: #0f2a44 !important;
+  padding: 0.35rem 0.65rem;
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
+  line-height: 1;
 }
 
-.lang-btn.active {
-  background: var(--teal);
-  color: var(--white);
+.lang-switch .lang-btn.active {
+  background: #0d9488 !important;
+  color: #ffffff !important;
 }
