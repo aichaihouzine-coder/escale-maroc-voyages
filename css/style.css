@@ -16,6 +16,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -73,7 +77,8 @@ a {
 
 .top nav {
   display: flex;
-  gap: 1.2rem;
+  align-items: center;
+  gap: 1.1rem;
   flex-wrap: wrap;
 }
 
@@ -85,6 +90,17 @@ a {
 
 .top nav a:hover {
   color: var(--teal);
+}
+
+.nav-admin-btn {
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: var(--white);
+  padding: 0.42rem 0.85rem;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
 }
 
 .disclosure-bar {
@@ -225,7 +241,7 @@ a {
 }
 
 .btn-reset {
-  padding: 0.68rem 0.9rem;
+  padding: 0.68rem 0.95rem;
   border: 1px solid var(--border);
   background: var(--white);
   color: var(--navy);
@@ -265,19 +281,34 @@ h2 {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 1.25rem;
 }
 
 .card {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.25rem;
+  overflow: hidden;
   box-shadow: 0 4px 16px rgba(10, 37, 64, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+}
+
+.card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  background: #e2e8f0;
+}
+
+.card-body {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
 }
 
 .card-meta {
@@ -306,7 +337,7 @@ h2 {
   display: inline-block;
   text-align: center;
   margin-top: 0.4rem;
-  padding: 0.65rem 1rem;
+  padding: 0.68rem 1rem;
   background: var(--navy);
   color: var(--white);
   border-radius: 10px;
@@ -321,7 +352,7 @@ h2 {
 /* Destinations */
 .dest-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
 }
 
@@ -330,12 +361,26 @@ h2 {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.2rem;
+  overflow: hidden;
+  padding: 0;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
   transition: transform 0.15s, border-color 0.15s;
+}
+
+.dest-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.dest-body {
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .dest-card:hover {
@@ -353,17 +398,18 @@ h2 {
   font-size: 0.88rem;
 }
 
-/* FAQ */
+/* FAQ & Legal */
 .faq-list {
   display: grid;
   gap: 0.75rem;
 }
 
-.faq-list details {
+.faq-list details,
+.legal-box {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 0.95rem 1.1rem;
+  padding: 1rem 1.2rem;
 }
 
 .faq-list summary {
@@ -372,7 +418,8 @@ h2 {
   color: var(--navy);
 }
 
-.faq-list p {
+.faq-list p,
+.legal-box p {
   margin: 0.6rem 0 0;
   color: var(--muted);
 }
@@ -431,8 +478,123 @@ h2 {
   color: var(--white);
 }
 
+/* Admin Modal */
+.modal[hidden] {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 37, 64, 0.65);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 2;
+  background: var(--white);
+  border-radius: 18px;
+  width: min(860px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-close {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.admin-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.75rem;
+  align-items: end;
+  background: var(--bg);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.offer-form {
+  display: grid;
+  gap: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.offer-form input,
+.offer-form select,
+.offer-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-family: inherit;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.file-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.admin-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.admin-offers-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.admin-offer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+}
+
 @media (max-width: 640px) {
-  .ai-box {
+  .ai-box,
+  .admin-settings {
+    grid-template-columns: 1fr;
     flex-direction: column;
   }
   .form-row {

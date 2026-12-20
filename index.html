@@ -35,6 +35,7 @@
         <a href="#destinations">Destinations</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
+        <button type="button" id="open-admin-btn" class="nav-admin-btn">Admin</button>
       </nav>
     </div>
   </header>
@@ -50,14 +51,12 @@
       <p class="hero-subtitle">Explorez des idées de vols, hôtels, séjours et excursions au Maroc et à l’international.</p>
 
       <div class="search-panel">
-        <!-- Barre de recherche intelligente -->
         <div class="ai-box">
           <input id="ai-prompt" type="text" placeholder="Ex. : « Hôtel à Agadir », « Vol vers Paris » ou « Excursion Marrakech »" aria-label="Recherche par mot-clé">
           <button id="ai-btn" type="button">Recherche IA</button>
         </div>
         <p id="ai-feedback" class="ai-feedback" aria-live="polite"></p>
 
-        <!-- Onglets de catégorie -->
         <div class="search-tabs" role="tablist" aria-label="Catégories de voyage">
           <button type="button" class="tab active" data-type="" role="tab" aria-selected="true">Tout</button>
           <button type="button" class="tab" data-type="Vol" role="tab" aria-selected="false">Vols</button>
@@ -66,7 +65,6 @@
           <button type="button" class="tab" data-type="Excursion" role="tab" aria-selected="false">Excursions</button>
         </div>
 
-        <!-- Barre de filtres + Calendrier -->
         <div class="filters">
           <div class="field">
             <label for="search">Destination</label>
@@ -117,20 +115,32 @@
     <h2>Destinations populaires</h2>
     <div class="dest-grid">
       <button type="button" class="dest-card" data-dest="Marrakech">
-        <strong>Marrakech</strong>
-        <span>Riads, souks &amp; excursions</span>
+        <img src="https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=800&q=75" alt="Marrakech" loading="lazy">
+        <div class="dest-body">
+          <strong>Marrakech</strong>
+          <span>Riads, souks &amp; excursions</span>
+        </div>
       </button>
       <button type="button" class="dest-card" data-dest="Agadir">
-        <strong>Agadir</strong>
-        <span>Plages &amp; séjours détente</span>
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=75" alt="Agadir" loading="lazy">
+        <div class="dest-body">
+          <strong>Agadir</strong>
+          <span>Plages &amp; séjours détente</span>
+        </div>
       </button>
       <button type="button" class="dest-card" data-dest="Tanger">
-        <strong>Tanger</strong>
-        <span>Détroit &amp; escapades</span>
+        <img src="https://images.unsplash.com/photo-1553899015-5c9b8f38f8f5?auto=format&fit=crop&w=800&q=75" alt="Tanger" loading="lazy">
+        <div class="dest-body">
+          <strong>Tanger</strong>
+          <span>Détroit &amp; escapades</span>
+        </div>
       </button>
       <button type="button" class="dest-card" data-dest="Paris">
-        <strong>Paris</strong>
-        <span>Vols &amp; city-breaks</span>
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=75" alt="Paris" loading="lazy">
+        <div class="dest-body">
+          <strong>Paris</strong>
+          <span>Vols &amp; city-breaks</span>
+        </div>
       </button>
     </div>
   </section>
@@ -144,12 +154,21 @@
       </details>
       <details>
         <summary>Les tarifs affichés sont-ils garantis ?</summary>
-        <p>Les disponibilités et les prix évoluent en temps réel chez nos partenaires. Cliquez sur « Voir l’offre » pour consulter le tarif exact au moment de votre recherche.</p>
+        <p>Les disponibilités et les prix évoluent en temps réel chez nos partenaires. Cliquez sur « Voir les disponibilités » pour consulter le tarif exact au moment de votre recherche.</p>
       </details>
       <details>
         <summary>Le site utilise-t-il des liens d’affiliation ?</summary>
         <p>Oui. Certains liens peuvent générer une petite commission pour Escale Maroc si vous réservez via un partenaire, sans aucun surcoût pour vous.</p>
       </details>
+    </div>
+  </section>
+
+  <section class="container section" id="mentions">
+    <h2>Mentions légales &amp; Affiliation</h2>
+    <div class="legal-box">
+      <p><strong>Éditeur :</strong> Escale Maroc — Plateforme éditoriale et comparateur de voyages indépendant. Contact : <a href="mailto:contact@Escale-Maroc.ma">contact@Escale-Maroc.ma</a>.</p>
+      <p><strong>Affiliation :</strong> Escale Maroc participe à des programmes d’affiliation (notamment Travelpayouts et partenaires hôteliers/aériens). Les réservations, paiements, modifications et annulations s’effectuent exclusivement sur le site du partenaire sélectionné.</p>
+      <p><strong>Données &amp; cookies :</strong> Ce site utilise un stockage local pour vos préférences/gestionnaire et peut charger des scripts partenaires de mesure d’audience ou d’affiliation.</p>
     </div>
   </section>
 
@@ -177,6 +196,73 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal Admin Portal (localStorage + export/import JSON) -->
+  <div id="admin-modal" class="modal" hidden aria-modal="true" role="dialog" aria-labelledby="admin-title">
+    <div class="modal-backdrop" id="admin-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="admin-title">Admin Portal — Escale Maroc</h2>
+        <button type="button" id="close-admin-btn" class="modal-close" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="admin-settings">
+        <div class="field">
+          <label for="booking-aid">Booking Affiliate ID (aid)</label>
+          <input id="booking-aid" type="text" placeholder="Ex : 2456789">
+        </div>
+        <div class="field">
+          <label for="tp-marker">Travelpayouts Marker</label>
+          <input id="tp-marker" type="text" placeholder="Ex : 612670">
+        </div>
+        <button type="button" id="save-settings-btn" class="btn-primary">Enregistrer IDs</button>
+      </div>
+
+      <form id="offer-form" class="offer-form">
+        <h3>Ajouter ou modifier une offre</h3>
+        <input type="hidden" id="offer-id">
+        <div class="form-row">
+          <input id="offer-title" type="text" placeholder="Titre (ex : Riad Kniza Marrakech)" required>
+          <input id="offer-dest" type="text" placeholder="Destination (ex : Marrakech)" required>
+        </div>
+        <div class="form-row">
+          <select id="offer-type">
+            <option value="Hôtel">Hôtel</option>
+            <option value="Vol">Vol</option>
+            <option value="Séjour">Séjour</option>
+            <option value="Excursion">Excursion</option>
+          </select>
+          <select id="offer-tier">
+            <option value="economique">Économique</option>
+            <option value="confort">Confort</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+        <input id="offer-image" type="url" placeholder="URL photo (https://...)" required>
+        <input id="offer-url" type="url" placeholder="Lien Booking.com ou partenaire (https://...)" required>
+        <textarea id="offer-desc" rows="2" placeholder="Description courte..." required></textarea>
+        <div class="admin-actions">
+          <button type="submit" class="btn-primary">Sauvegarder l’offre</button>
+          <button type="button" id="cancel-edit-btn" class="btn-reset">Annuler</button>
+        </div>
+      </form>
+
+      <div class="admin-list-wrap">
+        <div class="admin-list-head">
+          <h3>Offres enregistrées</h3>
+          <div class="admin-actions">
+            <button type="button" id="export-json-btn" class="btn-reset">Exporter JSON</button>
+            <label class="btn-reset file-label">
+              Importer JSON
+              <input type="file" id="import-json-input" accept="application/json" hidden>
+            </label>
+            <button type="button" id="reset-defaults-btn" class="btn-reset">Réinitialiser défaut</button>
+          </div>
+        </div>
+        <div id="admin-offers-list" class="admin-offers-list"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
