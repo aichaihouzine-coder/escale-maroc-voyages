@@ -254,6 +254,21 @@ a {
   background: var(--bg);
 }
 
+/* Widget Travelpayouts */
+.tp-widget-section {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+.tp-widget-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 4px 16px rgba(10, 37, 64, 0.04);
+  overflow: hidden;
+}
+
 /* Sections & Cards */
 .section {
   padding: 2.6rem 0;
